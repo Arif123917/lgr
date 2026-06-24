@@ -1,9 +1,12 @@
 // src/components/Navbar.jsx
 
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import logo from "../assets/logo.png";
 
 function Navbar() {
+  const { isAuthenticated, logout } = useAuth();
+
   return (
     <nav className="w-full bg-white shadow-md px-4 py-4 md:px-10 md:py-4">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -41,25 +44,40 @@ function Navbar() {
               Kontak
             </Link>
           </li>
+
+          {isAuthenticated && (
+            <>
+              <li>
+                <Link to="/dashboard" className="hover:text-blue-700">
+                  Dashboard
+                </Link>
+              </li>
+              <li>
+                <Link to="/profile" className="hover:text-blue-700">
+                  Profil
+                </Link>
+              </li>
+            </>
+          )}
         </ul>
 
-        {/* Action Buttons */}
         <div className="flex w-full flex-col items-stretch gap-3 md:w-auto md:flex-row md:items-center">
-          <a
-            href="https://wa.me/6289669497538"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-green-500 px-5 py-3 text-center font-semibold text-white transition hover:bg-green-400 md:px-6"
-          >
-            WhatsApp
-          </a>
-
-          <Link
-            to="/booking"
-            className="rounded-full bg-yellow-400 px-5 py-3 text-center font-semibold text-black transition hover:bg-yellow-300 md:px-6"
-          >
-            Booking Sekarang
-          </Link>
+          {isAuthenticated ? (
+            <button
+              type="button"
+              onClick={logout}
+              className="rounded-full bg-blue-900 px-5 py-3 text-center font-semibold text-white transition hover:bg-blue-800 md:px-6"
+            >
+              Logout
+            </button>
+          ) : (
+            <Link
+              to="/login"
+              className="rounded-full bg-blue-900 px-5 py-3 text-center font-semibold text-white transition hover:bg-blue-800 md:px-6"
+            >
+              Login
+            </Link>
+          )}
         </div>
       </div>
     </nav>
